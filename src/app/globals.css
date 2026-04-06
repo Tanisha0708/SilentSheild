@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink:   #080A0F;
+  --panel: #0F1218;
+  --card:  #161B25;
+  --rim:   #1E2533;
+  --blood: #C0392B;
+  --flare: #E74C3C;
+  --safe:  #27AE60;
+  --amber: #F39C12;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+/* Scanline overlay — subtle CRT feel */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
+  );
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar      { width: 4px; }
+::-webkit-scrollbar-track{ background: #0F1218; }
+::-webkit-scrollbar-thumb{ background: #1E2533; border-radius: 2px; }
+
+/* Prevent iOS bounce in standalone mode */
+@media (display-mode: standalone) {
+  body { overscroll-behavior-y: none; }
+}
